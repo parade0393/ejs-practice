@@ -1,0 +1,9 @@
+<%- include("partials/header") %>
+<section class="card">
+  <h2>表单结果</h2>
+  <p>名字：<%= data.name %></p>
+  <p>最喜欢：<%= data.tag %></p>
+  <p>备注：</p>
+  <pre class="pre"><%= data.note || "(无)" %></pre>
+</section>
+<%- include("partials/footer") %>

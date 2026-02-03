@@ -1,0 +1,36 @@
+<%- include("partials/header") %>
+<section class="card">
+  <h2>欢迎，<%= user.name %></h2>
+  <p>身份：<%= user.role %></p>
+  <p>当前时间：<%= now.toLocaleString("zh-CN") %></p>
+</section>
+
+<section class="card">
+  <h3>语法提示</h3>
+  <ul>
+    <% tips.forEach((tip,index) => { %>
+      <li><%= index + 1 %>. <%= tip %></li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>待办列表</h3>
+  <ul>
+    <% items.forEach((item) => { %>
+      <li class="<%= item.done ? "done" : "" %>">
+        <% if (item.done) { %>
+          ✅ <%= item.text %>
+        <% } else { %>
+          ⏳ <%= item.text %>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>包含 partial</h3>
+  <%- include("partials/note", { text: "partials 可以复用小组件" }) %>
+</section>
+<%- include("partials/footer") %>

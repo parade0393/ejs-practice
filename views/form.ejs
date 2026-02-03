@@ -1,0 +1,24 @@
+<%- include("partials/header") %>
+<section class="card">
+  <h2>表单练习</h2>
+  <form method="post" class="form">
+    <label>
+      你的名字
+      <input name="name" required />
+    </label>
+    <label>
+      最喜欢的模板标签
+      <select name="tag">
+        <option value="<%= %>">&lt;%= %&gt;</option>
+        <option value="<%- %>">&lt;%- %&gt;</option>
+        <option value="<% %>">&lt;% %&gt;</option>
+      </select>
+    </label>
+    <label>
+      练习感受
+      <textarea name="note" rows="4"></textarea>
+    </label>
+    <button type="submit">提交</button>
+  </form>
+</section>
+<%- include("partials/footer") %>

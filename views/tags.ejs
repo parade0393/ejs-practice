@@ -1,0 +1,104 @@
+<%- include("partials/header") %>
+<section class="card">
+  <h2>未覆盖标签练习</h2>
+  <%# 这是注释：不会执行、不会输出 %>
+  <% if (note) { %>
+    <p class="note"><strong>提示：</strong><%= note %></p>
+  <% } %>
+</section>
+
+<section class="card">
+  <h3>字面量输出 &lt;%%</h3>
+  <p>下面展示如何输出模板标签的“字面量”：</p>
+  <pre class="pre"><%%= title %></pre>
+</section>
+
+<section class="card">
+  <h3>输出前/后对照</h3>
+  <p>左边是模板代码（输出前），右边是渲染结果（输出后）。</p>
+
+  <div class="grid">
+    <div>
+      <h4>注释标签 &lt;%# %&gt;</h4>
+      <pre class="pre"><%%# 这是一段注释，不会输出 %>
+文本在这里</pre>
+    </div>
+    <div>
+      <h4>渲染结果</h4>
+      <pre class="pre"><%# 这是一段注释，不会输出 %>
+文本在这里</pre>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h4>字面量输出 &lt;%%</h4>
+      <pre class="pre"><%%%%= title %></pre>
+    </div>
+    <div>
+      <h4>渲染结果</h4>
+      <pre class="pre"><%%= title %></pre>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h4>普通结束标签 %&gt;</h4>
+      <pre class="pre">A
+<% const normal = true; %>
+B</pre>
+    </div>
+    <div>
+      <h4>渲染结果</h4>
+      <pre class="pre">A
+<% const normalOut = true; %>
+B</pre>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h4>删除后换行 -%&gt;</h4>
+      <pre class="pre">A
+<% const trimAfter = true; -%>
+B</pre>
+    </div>
+    <div>
+      <h4>渲染结果</h4>
+      <pre class="pre">A
+<% const trimAfterOut = true; -%>
+B</pre>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h4>删除前空白 &lt;%_</h4>
+      <pre class="pre">A
+<%_ const trimBefore = true; %>
+B</pre>
+    </div>
+    <div>
+      <h4>渲染结果</h4>
+      <pre class="pre">A
+<%_ const trimBeforeOut = true; %>
+B</pre>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h4>删除后空白 _%&gt;</h4>
+      <pre class="pre">A
+<% const trimAfterSpace = true; _%>
+B</pre>
+    </div>
+    <div>
+      <h4>渲染结果</h4>
+      <pre class="pre">A
+<% const trimAfterSpaceOut = true; _%>
+B</pre>
+    </div>
+  </div>
+</section>
+<%- include("partials/footer") %>

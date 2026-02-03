@@ -1,0 +1,15 @@
+<%- include("partials/header") %>
+<section class="card">
+  <h2><%= user.name %> 的个人页</h2>
+  <p>身份：<%= user.role %></p>
+</section>
+
+<section class="card">
+  <h3>技能列表</h3>
+  <ol>
+    <% skills.forEach((skill) => { %>
+      <li><%= skill %></li>
+    <% }) %>
+  </ol>
+</section>
+<%- include("partials/footer") %>

@@ -1,0 +1,21 @@
+<%- include("partials/header") %>
+<section class="card">
+  <h2>HTML 转义对比</h2>
+  <div class="grid">
+    <div>
+      <h3>默认转义 &lt;%= %&gt;</h3>
+      <div class="box"><%= rawHtml %></div>
+    </div>
+    <div>
+      <h3>不转义 &lt;%- %&gt;</h3>
+      <div class="box"><%- rawHtml %></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top: 16px;">
+    <strong>说明：</strong>
+    <p>使用 <code>&lt;%= %&gt;</code> 会对 HTML 进行转义，只显示文本。</p>
+    <p>使用 <code>&lt;%- %&gt;</code> 不转义，浏览器会把它当作 HTML 渲染。</p>
+    <p>如果内容来自用户输入，使用不转义会有 XSS 风险，必须先做安全过滤。</p>
+  </div>
+</section>
+<%- include("partials/footer") %>
